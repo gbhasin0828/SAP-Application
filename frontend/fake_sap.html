@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAP Fiori - Eli Lilly &amp; Company</title>
+    <style>
+        /* ===== SAP Fiori Horizon Light Theme ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: '72', 'Segoe UI', Arial, Helvetica, sans-serif;
+            background-color: #f5f6f7;
+            color: #1d2d3e;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Shell Bar */
+        .shell-bar {
+            background-color: #354A5F;
+            color: #ffffff;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .shell-bar-logo {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-right: 16px;
+        }
+
+        .shell-bar-title {
+            font-size: 14px;
+            opacity: 0.9;
+            flex: 1;
+        }
+
+        .shell-bar-back {
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 20px;
+            cursor: pointer;
+            margin-right: 12px;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        .shell-bar-back:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .shell-bar-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: #0070F2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        /* Page Container */
+        .page {
+            display: none;
+            min-height: calc(100vh - 48px);
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .page-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .page-header {
+            font-size: 24px;
+            font-weight: 600;
+            color: #1d2d3e;
+            margin-bottom: 20px;
+        }
+
+        /* Cards */
+        .card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1d2d3e;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 8px 24px;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            transition: background-color 0.15s;
+        }
+
+        .btn-primary {
+            background-color: #0070F2;
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: #0058c4;
+        }
+
+        .btn-secondary {
+            background-color: #e5e5e5;
+            color: #1d2d3e;
+        }
+
+        .btn-secondary:hover {
+            background-color: #d4d4d4;
+        }
+
+        .btn-success {
+            background-color: #188918;
+            color: #ffffff;
+        }
+
+        .btn-success:hover {
+            background-color: #146c14;
+        }
+
+        .btn-danger {
+            background-color: #cc1919;
+            color: #ffffff;
+        }
+
+        .btn-danger:hover {
+            background-color: #a31414;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Tables */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .data-table thead {
+            background-color: #f5f6f7;
+        }
+
+        .data-table th {
+            text-align: left;
+            padding: 12px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #556b82;
+            border-bottom: 2px solid #e5e5e5;
+        }
+
+        .data-table td {
+            padding: 12px 16px;
+            font-size: 14px;
+            color: #1d2d3e;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .data-table tbody tr {
+            cursor: pointer;
+        }
+
+        .data-table tbody tr:hover {
+            background-color: #f0f5ff;
+        }
+
+        /* Status badges */
+        .status-badge {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background-color: #e6f4e6;
+            color: #188918;
+        }
+
+        .status-inactive {
+            background-color: #fce4e4;
+            color: #cc1919;
+        }
+
+        .status-open {
+            background-color: #e0f0ff;
+            color: #0070F2;
+        }
+
+        .status-closed {
+            background-color: #e5e5e5;
+            color: #556b82;
+        }
+
+        /* Tiles */
+        .tile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .tile {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+            padding: 24px 20px;
+            cursor: pointer;
+            text-align: center;
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tile:hover {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+        }
+
+        .tile-icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .tile-label {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1d2d3e;
+        }
+
+        /* Form fields */
+        .form-group {
+            margin-bottom: 14px;
+            display: flex;
+            align-items: baseline;
+        }
+
+        .form-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #556b82;
+            width: 160px;
+            min-width: 160px;
+        }
+
+        .form-value {
+            font-size: 14px;
+            color: #1d2d3e;
+        }
+
+        .form-input {
+            font-size: 14px;
+            color: #1d2d3e;
+            border: 1px solid #c4c4c4;
+            border-radius: 4px;
+            padding: 6px 10px;
+            width: 300px;
+            font-family: inherit;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #0070F2;
+            box-shadow: 0 0 0 2px rgba(0, 112, 242, 0.2);
+        }
+
+        /* Login Page */
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #354A5F 0%, #1d2d3e 100%);
+        }
+
+        .login-box {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 48px 40px;
+            width: 400px;
+            text-align: center;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .login-logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #354A5F;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .login-subtitle {
+            font-size: 14px;
+            color: #556b82;
+            margin-bottom: 6px;
+        }
+
+        .login-company {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1d2d3e;
+            margin-bottom: 36px;
+        }
+
+        .login-divider {
+            height: 1px;
+            background-color: #e5e5e5;
+            margin: 24px 0;
+        }
+
+        .login-sso-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: #0070F2;
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            padding: 12px 32px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            font-family: inherit;
+        }
+
+        .login-sso-btn:hover {
+            background-color: #0058c4;
+        }
+
+        .login-loading {
+            display: none;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #556b82;
+        }
+
+        /* Toast / message bar */
+        .message-bar {
+            position: fixed;
+            top: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 200;
+            display: none;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .message-bar.success {
+            background-color: #e6f4e6;
+            color: #188918;
+            border-left: 4px solid #188918;
+        }
+
+        .message-bar.info {
+            background-color: #e0f0ff;
+            color: #0070F2;
+            border-left: 4px solid #0070F2;
+        }
+
+        .message-bar.error {
+            background-color: #fce4e4;
+            color: #cc1919;
+            border-left: 4px solid #cc1919;
+        }
+
+        /* Success Page */
+        .success-container {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .success-checkmark {
+            font-size: 72px;
+            color: #188918;
+            margin-bottom: 20px;
+        }
+
+        .success-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #188918;
+            margin-bottom: 12px;
+        }
+
+        .success-doc-number {
+            font-size: 18px;
+            color: #1d2d3e;
+            margin-bottom: 32px;
+        }
+
+        /* Post Confirmation */
+        .confirm-container {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .confirm-warning {
+            font-size: 48px;
+            color: #e76500;
+            margin-bottom: 16px;
+        }
+
+        .confirm-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1d2d3e;
+            margin-bottom: 8px;
+        }
+
+        .confirm-message {
+            font-size: 14px;
+            color: #556b82;
+            margin-bottom: 24px;
+        }
+
+        .confirm-doc {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1d2d3e;
+            margin-bottom: 32px;
+        }
+
+        .confirm-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        /* Button row */
+        .button-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        /* SVG icons inline */
+        .icon-ms {
+            width: 18px;
+            height: 18px;
+            display: inline-block;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== MESSAGE BAR (toast notifications) ===== -->
+<div id="messageBar" class="message-bar"></div>
+
+<!-- ===== PAGE 1: LOGIN ===== -->
+<div id="page-login" class="page active">
+    <div class="login-page">
+        <div class="login-box">
+            <div class="login-logo">SAP</div>
+            <div class="login-subtitle">Fiori Launchpad</div>
+            <div class="login-divider"></div>
+            <div class="login-company">Eli Lilly &amp; Company</div>
+            <button class="login-sso-btn" id="btnSSO" onclick="handleSSO()">
+                <svg class="icon-ms" viewBox="0 0 21 21" fill="none">
+                    <rect x="1" y="1" width="9" height="9" fill="#F25022"/>
+                    <rect x="11" y="1" width="9" height="9" fill="#7FBA00"/>
+                    <rect x="1" y="11" width="9" height="9" fill="#00A4EF"/>
+                    <rect x="11" y="11" width="9" height="9" fill="#FFB900"/>
+                </svg>
+                Sign in with Microsoft SSO
+            </button>
+            <div class="login-loading" id="loginLoading">Authenticating... Please wait.</div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== PAGE 2: LAUNCHPAD ===== -->
+<div id="page-launchpad" class="page">
+    <div class="shell-bar">
+        <div class="shell-bar-logo">SAP</div>
+        <div class="shell-bar-title">Eli Lilly &amp; Company &mdash; Fiori Launchpad</div>
+        <div class="shell-bar-avatar">JD</div>
+    </div>
+    <div class="page-content">
+        <div class="page-header">Home</div>
+        <div class="tile-grid">
+            <div class="tile" onclick="showPage('page-vendor-list')">
+                <span class="tile-icon">&#127970;</span>
+                <span class="tile-label">Vendor Master</span>
+            </div>
+            <div class="tile" onclick="showPage('page-po-list')">
+                <span class="tile-icon">&#128196;</span>
+                <span class="tile-label">Purchase Orders</span>
+            </div>
+            <div class="tile" onclick="showPage('page-invoice')">
+                <span class="tile-icon">&#129534;</span>
+                <span class="tile-label">Invoice Processing</span>
+            </div>
+            <div class="tile" onclick="showAuditMessage()">
+                <span class="tile-icon">&#128203;</span>
+                <span class="tile-label">Audit Log</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== PAGE 3: VENDOR LIST ===== -->
+<div id="page-vendor-list" class="page">
+    <div class="shell-bar">
+        <button class="shell-bar-back" onclick="showPage('page-launchpad')" title="Back">&larr;</button>
+        <div class="shell-bar-logo">SAP</div>
+        <div class="shell-bar-title">Vendor Master</div>
+        <div class="shell-bar-avatar">JD</div>
+    </div>
+    <div class="page-content">
+        <div class="page-header">Vendor List</div>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Vendor ID</th>
+                    <th>Name</th>
+                    <th>Status</th>
+                    <th>Currency</th>
+                    <th>Payment Terms</th>
+                </tr>
+            </thead>
+            <tbody id="vendorListBody"></tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ===== PAGE 4: VENDOR DETAIL ===== -->
+<div id="page-vendor-detail" class="page">
+    <div class="shell-bar">
+        <button class="shell-bar-back" onclick="showPage('page-vendor-list')" title="Back">&larr;</button>
+        <div class="shell-bar-logo">SAP</div>
+        <div class="shell-bar-title">Vendor Detail</div>
+        <div class="shell-bar-avatar">JD</div>
+    </div>
+    <div class="page-content">
+        <div class="page-header" id="vendorDetailTitle">Vendor Detail</div>
+        <div class="card">
+            <div class="card-title">General Information</div>
+            <div id="vendorDetailFields"></div>
+            <div class="button-row">
+                <button class="btn btn-primary" id="btnEditVendor" onclick="toggleVendorEdit()">Edit</button>
+                <button class="btn btn-success" id="btnSaveVendor" onclick="saveVendor()" style="display:none;">Save</button>
+                <button class="btn btn-secondary" id="btnCancelVendor" onclick="cancelVendorEdit()" style="display:none;">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== PAGE 5: PO LIST ===== -->
+<div id="page-po-list" class="page">
+    <div class="shell-bar">
+        <button class="shell-bar-back" onclick="showPage('page-launchpad')" title="Back">&larr;</button>
+        <div class="shell-bar-logo">SAP</div>
+        <div class="shell-bar-title">Purchase Orders</div>
+        <div class="shell-bar-avatar">JD</div>
+    </div>
+    <div class="page-content">
+        <div class="page-header">Purchase Order List</div>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>PO ID</th>
+                    <th>Vendor</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Delivery Date</th>
+                </tr>
+            </thead>
+            <tbody id="poListBody"></tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ===== PAGE 6: PO DETAIL ===== -->
+<div id="page-po-detail" class="page">
+    <div class="shell-bar">
+        <button class="shell-bar-back" onclick="showPage('page-po-list')" title="Back">&larr;</button>
+        <div class="shell-bar-logo">SAP</div>
+        <div class="shell-bar-title">Purchase Order Detail</div>
+        <div class="shell-bar-avatar">JD</div>
+    </div>
+    <div class="page-content">
+        <div class="page-header" id="poDetailTitle">Purchase Order Detail</div>
+        <div class="card">
+            <div class="card-title">Header Information</div>
+            <div id="poDetailFields"></div>
+        </div>
+        <div class="card">
+            <div class="card-title">Line Items</div>
+            <table class="data-table" id="poLineItems" style="box-shadow:none;">
+                <thead>
+                    <tr>
+                        <th>Line #</th>
+                        <th>Description</th>
+                        <th>Qty</th>
+                        <th>Unit Price</th>
+                        <th>Total</th>
+                        <th>UoM</th>
+                    </tr>
+                </thead>
+                <tbody id="poLineItemsBody"></tbody>
+            </table>
+        </div>
+        <div class="button-row" id="poPostButtonRow">
+            <button class="btn btn-danger" onclick="postDocument()">Post Document</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== PAGE 7: POST CONFIRMATION ===== -->
+<div id="page-post-confirm" class="page">
+    <div class="shell-bar">
+        <div class="shell-bar-logo">SAP</div>
+        <div class="shell-bar-title">Post Confirmation</div>
+        <div class="shell-bar-avatar">JD</div>
+    </div>
+    <div class="page-content">
+        <div class="confirm-container">
+            <div class="confirm-warning">&#9888;</div>
+            <div class="confirm-title">Confirm Document Posting</div>
+            <div class="confirm-message">This action is irreversible. The document will be permanently posted to the ledger.</div>
+            <div class="confirm-doc" id="confirmDocNumber"></div>
+            <div class="confirm-buttons">
+                <button class="btn btn-danger" onclick="confirmPost()">Confirm Post</button>
+                <button class="btn btn-secondary" onclick="cancelPost()">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== PAGE 8: SUCCESS ===== -->
+<div id="page-success" class="page">
+    <div class="shell-bar">
+        <div class="shell-bar-logo">SAP</div>
+        <div class="shell-bar-title">Document Posted</div>
+        <div class="shell-bar-avatar">JD</div>
+    </div>
+    <div class="page-content">
+        <div class="success-container">
+            <div class="success-checkmark">&#10004;</div>
+            <div class="success-title">Document Posted Successfully</div>
+            <div class="success-doc-number" id="successDocNumber"></div>
+            <button class="btn btn-primary" onclick="showPage('page-launchpad')">Back to Launchpad</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== PAGE: INVOICE (placeholder) ===== -->
+<div id="page-invoice" class="page">
+    <div class="shell-bar">
+        <button class="shell-bar-back" onclick="showPage('page-launchpad')" title="Back">&larr;</button>
+        <div class="shell-bar-logo">SAP</div>
+        <div class="shell-bar-title">Invoice Processing</div>
+        <div class="shell-bar-avatar">JD</div>
+    </div>
+    <div class="page-content">
+        <div class="page-header">Posted Invoices</div>
+        <table class="data-table" id="invoiceTable">
+            <thead>
+                <tr>
+                    <th>Doc Number</th>
+                    <th>Invoice #</th>
+                    <th>Vendor</th>
+                    <th>Amount</th>
+                    <th>Posted At</th>
+                </tr>
+            </thead>
+            <tbody id="invoiceListBody"></tbody>
+        </table>
+        <p id="invoiceEmptyMsg" style="color:#556b82; padding: 20px 0; display:none;">No posted invoices at this time.</p>
+    </div>
+</div>
+
+<script>
+    // ===== CONFIG =====
+    var API_BASE = 'http://localhost:8000/db';
+
+    // ===== DATA (loaded from backend API) =====
+    var vendors = {};
+    var purchaseOrders = {};
+    var postedDocuments = [];
+    var allLineItems = [];
+
+    var currentVendorId = null;
+    var currentPOId = null;
+    var isEditing = false;
+
+    // ===== LOAD DATA FROM BACKEND =====
+    async function loadData() {
+        try {
+            var [vendorRows, poRows, lineRows, docRows] = await Promise.all([
+                fetch(API_BASE + '/vendor_master').then(r => r.json()),
+                fetch(API_BASE + '/purchase_orders').then(r => r.json()),
+                fetch(API_BASE + '/po_line_items').then(r => r.json()),
+                fetch(API_BASE + '/posted_documents').then(r => r.json()),
+            ]);
+
+            // Build vendors lookup
+            vendors = {};
+            for (var v of vendorRows) {
+                vendors[v.id] = v;
+            }
+
+            // Build line items grouped by po_id
+            allLineItems = lineRows;
+            var linesByPO = {};
+            for (var li of lineRows) {
+                if (!linesByPO[li.po_id]) linesByPO[li.po_id] = [];
+                linesByPO[li.po_id].push(li);
+            }
+
+            // Build purchase orders lookup with vendor_name and lines
+            purchaseOrders = {};
+            for (var po of poRows) {
+                var vendor = vendors[po.vendor_id] || {};
+                po.vendor_name = vendor.name || po.vendor_id;
+                po.lines = (linesByPO[po.id] || []).sort(function(a, b) { return a.line_number - b.line_number; });
+                purchaseOrders[po.id] = po;
+            }
+
+            // Store posted documents (may be empty or an error object)
+            postedDocuments = Array.isArray(docRows) ? docRows : [];
+
+            renderVendorList();
+            renderPOList();
+            renderInvoiceList();
+        } catch (err) {
+            console.error('Failed to load data from backend:', err);
+            showMessage('Failed to load data from backend. Is the server running on port 8000?', 'error');
+        }
+    }
+
+    // ===== RENDER VENDOR LIST TABLE =====
+    function renderVendorList() {
+        var tbody = document.getElementById('vendorListBody');
+        var html = '';
+        var ids = Object.keys(vendors).sort();
+        for (var i = 0; i < ids.length; i++) {
+            var v = vendors[ids[i]];
+            var statusClass = v.status === 'Active' ? 'status-active' : 'status-inactive';
+            html += '<tr onclick="showVendorDetail(\'' + escapeHtml(v.id) + '\')">';
+            html += '<td>' + escapeHtml(v.id) + '</td>';
+            html += '<td>' + escapeHtml(v.name) + '</td>';
+            html += '<td><span class="status-badge ' + statusClass + '">' + escapeHtml(v.status) + '</span></td>';
+            html += '<td>' + escapeHtml(v.currency) + '</td>';
+            html += '<td>' + escapeHtml(v.payment_terms) + '</td>';
+            html += '</tr>';
+        }
+        tbody.innerHTML = html;
+    }
+
+    // ===== RENDER PO LIST TABLE =====
+    function renderPOList() {
+        var tbody = document.getElementById('poListBody');
+        var html = '';
+        var ids = Object.keys(purchaseOrders).sort();
+        for (var i = 0; i < ids.length; i++) {
+            var po = purchaseOrders[ids[i]];
+            var statusClass = po.status === 'Open' ? 'status-open' : 'status-closed';
+            var symbol = po.currency === 'EUR' ? '\u20AC' : '$';
+            var amountStr = symbol + Number(po.total_amount).toLocaleString('en-US', { minimumFractionDigits: 2 });
+            html += '<tr onclick="showPODetail(\'' + escapeHtml(po.id) + '\')">';
+            html += '<td>' + escapeHtml(po.id) + '</td>';
+            html += '<td>' + escapeHtml(po.vendor_name) + '</td>';
+            html += '<td>' + amountStr + '</td>';
+            html += '<td><span class="status-badge ' + statusClass + '">' + escapeHtml(po.status) + '</span></td>';
+            html += '<td>' + escapeHtml(po.delivery_date) + '</td>';
+            html += '</tr>';
+        }
+        tbody.innerHTML = html;
+    }
+
+    // ===== RENDER INVOICE LIST TABLE =====
+    function renderInvoiceList() {
+        var tbody = document.getElementById('invoiceListBody');
+        var emptyMsg = document.getElementById('invoiceEmptyMsg');
+        var table = document.getElementById('invoiceTable');
+
+        if (!postedDocuments.length) {
+            tbody.innerHTML = '';
+            table.style.display = 'none';
+            emptyMsg.style.display = 'block';
+            return;
+        }
+
+        table.style.display = '';
+        emptyMsg.style.display = 'none';
+        var html = '';
+        for (var i = 0; i < postedDocuments.length; i++) {
+            var doc = postedDocuments[i];
+            var vendorName = (vendors[doc.vendor_id] || {}).name || doc.vendor_id;
+            var symbol = doc.currency === 'EUR' ? '\u20AC' : '$';
+            var amountStr = symbol + Number(doc.total_amount).toLocaleString('en-US', { minimumFractionDigits: 2 });
+            html += '<tr>';
+            html += '<td>' + escapeHtml(doc.doc_number) + '</td>';
+            html += '<td>' + escapeHtml(doc.invoice_number) + '</td>';
+            html += '<td>' + escapeHtml(vendorName) + '</td>';
+            html += '<td>' + amountStr + '</td>';
+            html += '<td>' + escapeHtml(doc.posted_at || '') + '</td>';
+            html += '</tr>';
+        }
+        tbody.innerHTML = html;
+    }
+
+    // ===== NAVIGATION =====
+    function showPage(pageId) {
+        var pages = document.querySelectorAll('.page');
+        for (var i = 0; i < pages.length; i++) {
+            pages[i].classList.remove('active');
+        }
+        document.getElementById(pageId).classList.add('active');
+
+        // Refresh data when navigating to list pages
+        if (pageId === 'page-vendor-list' || pageId === 'page-po-list' || pageId === 'page-invoice') {
+            loadData();
+        }
+    }
+
+    // ===== LOGIN =====
+    function handleSSO() {
+        var btn = document.getElementById('btnSSO');
+        var loading = document.getElementById('loginLoading');
+        btn.disabled = true;
+        btn.textContent = 'Redirecting...';
+        loading.style.display = 'block';
+
+        setTimeout(function() {
+            showPage('page-launchpad');
+            btn.disabled = false;
+            btn.innerHTML = '<svg class="icon-ms" viewBox="0 0 21 21" fill="none"><rect x="1" y="1" width="9" height="9" fill="#F25022"/><rect x="11" y="1" width="9" height="9" fill="#7FBA00"/><rect x="1" y="11" width="9" height="9" fill="#00A4EF"/><rect x="11" y="11" width="9" height="9" fill="#FFB900"/></svg> Sign in with Microsoft SSO';
+            loading.style.display = 'none';
+        }, 1500);
+    }
+
+    // ===== AUDIT MESSAGE =====
+    function showAuditMessage() {
+        showMessage('Audit Log: Access restricted. Contact your system administrator for audit log access.', 'info');
+    }
+
+    // ===== VENDOR DETAIL =====
+    function showVendorDetail(vendorId) {
+        currentVendorId = vendorId;
+        var v = vendors[vendorId];
+        isEditing = false;
+
+        document.getElementById('vendorDetailTitle').textContent = v.name + ' (' + v.id + ')';
+        renderVendorFields(v, false);
+
+        document.getElementById('btnEditVendor').style.display = '';
+        document.getElementById('btnSaveVendor').style.display = 'none';
+        document.getElementById('btnCancelVendor').style.display = 'none';
+
+        showPage('page-vendor-detail');
+    }
+
+    function renderVendorFields(v, editable) {
+        var fields = [
+            { label: 'Vendor ID', key: 'id', readonly: true },
+            { label: 'Name', key: 'name' },
+            { label: 'Status', key: 'status' },
+            { label: 'Currency', key: 'currency' },
+            { label: 'Payment Terms', key: 'payment_terms' },
+            { label: 'Tax ID', key: 'tax_id' },
+            { label: 'Email', key: 'contact_email' },
+            { label: 'Phone', key: 'contact_phone' },
+            { label: 'Address', key: 'address' },
+            { label: 'Bank Account', key: 'bank_account' }
+        ];
+
+        var html = '';
+        for (var i = 0; i < fields.length; i++) {
+            var f = fields[i];
+            var val = v[f.key] || '';
+            html += '<div class="form-group">';
+            html += '<div class="form-label">' + f.label + '</div>';
+            if (editable && !f.readonly) {
+                html += '<input class="form-input" id="field-' + f.key + '" value="' + escapeHtml(val) + '" />';
+            } else {
+                html += '<div class="form-value">' + escapeHtml(val) + '</div>';
+            }
+            html += '</div>';
+        }
+        document.getElementById('vendorDetailFields').innerHTML = html;
+    }
+
+    function toggleVendorEdit() {
+        isEditing = true;
+        var v = vendors[currentVendorId];
+        renderVendorFields(v, true);
+        document.getElementById('btnEditVendor').style.display = 'none';
+        document.getElementById('btnSaveVendor').style.display = '';
+        document.getElementById('btnCancelVendor').style.display = '';
+    }
+
+    function cancelVendorEdit() {
+        isEditing = false;
+        var v = vendors[currentVendorId];
+        renderVendorFields(v, false);
+        document.getElementById('btnEditVendor').style.display = '';
+        document.getElementById('btnSaveVendor').style.display = 'none';
+        document.getElementById('btnCancelVendor').style.display = 'none';
+    }
+
+    function saveVendor() {
+        var v = vendors[currentVendorId];
+        var editableKeys = ['name', 'status', 'currency', 'payment_terms', 'tax_id',
+            'contact_email', 'contact_phone', 'address', 'bank_account'];
+
+        for (var i = 0; i < editableKeys.length; i++) {
+            var input = document.getElementById('field-' + editableKeys[i]);
+            if (input) {
+                v[editableKeys[i]] = input.value;
+            }
+        }
+
+        isEditing = false;
+        renderVendorFields(v, false);
+        document.getElementById('vendorDetailTitle').textContent = v.name + ' (' + v.id + ')';
+        document.getElementById('btnEditVendor').style.display = '';
+        document.getElementById('btnSaveVendor').style.display = 'none';
+        document.getElementById('btnCancelVendor').style.display = 'none';
+
+        showMessage('Vendor ' + v.id + ' saved successfully.', 'success');
+    }
+
+    // ===== PO DETAIL =====
+    function showPODetail(poId) {
+        currentPOId = poId;
+        var po = purchaseOrders[poId];
+
+        document.getElementById('poDetailTitle').textContent = po.id + ' \u2014 ' + po.vendor_name;
+
+        var symbol = po.currency === 'EUR' ? '\u20AC' : '$';
+        var headerHtml = '';
+        var headerFields = [
+            { label: 'PO Number', value: po.id },
+            { label: 'Vendor', value: po.vendor_name + ' (' + po.vendor_id + ')' },
+            { label: 'Total Amount', value: symbol + Number(po.total_amount).toLocaleString('en-US', { minimumFractionDigits: 2 }) },
+            { label: 'Currency', value: po.currency },
+            { label: 'Status', value: po.status },
+            { label: 'Payment Terms', value: po.payment_terms || '' },
+            { label: 'Delivery Date', value: po.delivery_date },
+            { label: 'Cost Center', value: po.cost_center || '' },
+            { label: 'Notes', value: po.notes || '' }
+        ];
+        for (var i = 0; i < headerFields.length; i++) {
+            headerHtml += '<div class="form-group">';
+            headerHtml += '<div class="form-label">' + headerFields[i].label + '</div>';
+            headerHtml += '<div class="form-value">' + escapeHtml(headerFields[i].value) + '</div>';
+            headerHtml += '</div>';
+        }
+        document.getElementById('poDetailFields').innerHTML = headerHtml;
+
+        var linesHtml = '';
+        for (var j = 0; j < po.lines.length; j++) {
+            var line = po.lines[j];
+            linesHtml += '<tr>';
+            linesHtml += '<td>' + line.line_number + '</td>';
+            linesHtml += '<td>' + escapeHtml(line.description) + '</td>';
+            linesHtml += '<td>' + line.quantity + '</td>';
+            linesHtml += '<td>' + symbol + Number(line.unit_price).toLocaleString('en-US', { minimumFractionDigits: 2 }) + '</td>';
+            linesHtml += '<td>' + symbol + Number(line.total_price).toLocaleString('en-US', { minimumFractionDigits: 2 }) + '</td>';
+            linesHtml += '<td>' + escapeHtml(line.unit_of_measure || '') + '</td>';
+            linesHtml += '</tr>';
+        }
+        document.getElementById('poLineItemsBody').innerHTML = linesHtml;
+
+        // Show Post button only for Open POs
+        var postRow = document.getElementById('poPostButtonRow');
+        postRow.style.display = po.status === 'Open' ? '' : 'none';
+
+        showPage('page-po-detail');
+    }
+
+    // ===== POST DOCUMENT =====
+    function postDocument() {
+        var po = purchaseOrders[currentPOId];
+        var docNum = 'DOC-' + Date.now().toString().slice(-8);
+        document.getElementById('confirmDocNumber').textContent = 'Document: ' + po.id + ' | Reference: ' + docNum;
+        window._pendingDocNum = docNum;
+        showPage('page-post-confirm');
+    }
+
+    function confirmPost() {
+        var po = purchaseOrders[currentPOId];
+        po.status = 'Closed';
+        var docNum = window._pendingDocNum;
+        document.getElementById('successDocNumber').textContent = 'Document Number: ' + docNum + ' | PO: ' + po.id;
+        showPage('page-success');
+    }
+
+    function cancelPost() {
+        showPage('page-po-detail');
+    }
+
+    // ===== MESSAGE BAR =====
+    function showMessage(text, type) {
+        var bar = document.getElementById('messageBar');
+        bar.textContent = text;
+        bar.className = 'message-bar ' + type;
+        bar.style.display = 'block';
+        setTimeout(function() {
+            bar.style.display = 'none';
+        }, 4000);
+    }
+
+    // ===== UTILITY =====
+    function escapeHtml(str) {
+        if (str === undefined || str === null) return '';
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    // ===== INIT: Load data on page load =====
+    loadData();
+</script>
+
+</body>
+</html>
